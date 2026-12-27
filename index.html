@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Atelier — Official Shopify Theme Documentation | Aras Studio</title>
+    <meta name="description" content="Official merchant documentation, setup guide, and support portal for the Atelier Online Store 2.0 Shopify theme by Aras Studio.">
+    <style>
+      :root {
+        --bg: #F7F4EE;
+        --surface: #EDE7DC;
+        --ink: #191817;
+        --muted: #6D665C;
+        --border: rgba(25, 24, 23, 0.14);
+        --border-strong: rgba(25, 24, 23, 0.34);
+        --btn-bg: #191817;
+        --btn-text: #F7F4EE;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #141312;
+        --surface: #1F1D1B;
+        --ink: #F3EFE8;
+        --muted: #A9A297;
+        --border: rgba(243, 239, 232, 0.16);
+        --border-strong: rgba(243, 239, 232, 0.36);
+        --btn-bg: #F3EFE8;
+        --btn-text: #141312;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.7;
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.875em;
+        background: var(--surface);
+        padding: 0.15em 0.4em;
+        border: 1px solid var(--border);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        height: 68px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(1.25rem, 4vw, 3rem);
+      }
+      .brand {
+        font-family: var(--serif);
+        font-size: 1.15rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .topbar-actions { display: flex; align-items: center; gap: 1.25rem; }
+      .nav-meta {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .mode-btn {
+        background: transparent;
+        border: 1px solid var(--border-strong);
+        color: var(--ink);
+        padding: 0.45rem 0.9rem;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .mode-btn:hover { background: var(--surface); }
+
+      .layout {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) 6rem;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 100px;
+        align-self: start;
+        border-right: 1px solid var(--border);
+        padding-right: 1.5rem;
+      }
+      .sidebar-title {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+      .sidebar ul { list-style: none; margin: 0; padding: 0; }
+      .sidebar li { margin-bottom: 0.65rem; }
+      .sidebar a {
+        font-size: 13px;
+        color: var(--muted);
+        transition: color 180ms ease;
+      }
+      .sidebar a:hover { color: var(--ink); }
+
+      .content { max-width: 780px; }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 0.75rem;
+      }
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0 0 1rem;
+      }
+      .lead {
+        font-size: 1.05rem;
+        color: var(--muted);
+        margin: 0 0 2rem;
+      }
+      .meta-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem 0;
+        margin-bottom: 3rem;
+        gap: 1rem;
+      }
+      .meta-label {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+      .meta-value { font-size: 14px; font-weight: 500; }
+
+      section {
+        padding: 2.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      section:last-of-type { border-bottom: 0; }
+      h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        line-height: 1.18;
+        margin: 0 0 1rem;
+      }
+      h3 {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin: 1.75rem 0 0.6rem;
+      }
+      p { margin: 0 0 1rem; }
+      ul, ol { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+      li { margin-bottom: 0.45rem; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.25rem 0 1.5rem;
+        font-size: 13.5px;
+      }
+      th, td {
+        text-align: left;
+        padding: 0.75rem 0.6rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 1.75rem;
+        margin-top: 1.25rem;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        border: 1px solid var(--btn-bg);
+        padding: 0.85rem 1.75rem;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-top: 0.75rem;
+      }
+      .btn:hover { opacity: 0.86; }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem clamp(1.25rem, 4vw, 3rem);
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 880px) {
+        .layout { grid-template-columns: 1fr; }
+        .sidebar {
+          position: static;
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+          padding: 0 0 1.5rem;
+        }
+        .sidebar ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .meta-strip { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#overview">Atelier</a>
+      <div class="topbar-actions">
+        <span class="nav-meta">Version 1.0.0 &middot; Aras Studio</span>
+        <button class="mode-btn" type="button" id="themeToggle" aria-pressed="false">Dark Mode</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Documentation navigation">
+        <p class="sidebar-title">Contents</p>
+        <ul>
+          <li><a href="#overview">Overview &amp; Quick Start</a></li>
+          <li><a href="#presets">Included Presets</a></li>
+          <li><a href="#settings">Theme Settings</a></li>
+          <li><a href="#header">Header &amp; Navigation</a></li>
+          <li><a href="#sections">Homepage Sections</a></li>
+          <li><a href="#product">Product Page Features</a></li>
+          <li><a href="#collections">Collections &amp; Search</a></li>
+          <li><a href="#cart">Cart Drawer &amp; Checkout</a></li>
+          <li><a href="#localization">Languages &amp; Currencies</a></li>
+          <li><a href="#templates">Included Templates</a></li>
+          <li><a href="#support">Support &amp; Changelog</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <p class="eyebrow">Shopify Online Store 2.0 Documentation</p>
+        <h1>Atelier Theme Guide</h1>
+        <p class="lead">Minimalist editorial architecture built for beauty, fashion, home objects, and fine jewelry brands. Configure every color token, font pairing, and section directly in the Shopify Theme Editor.</p>
+
+        <div class="meta-strip">
+          <div>
+            <span class="meta-label">Version</span>
+            <span class="meta-value">1.0.0</span>
+          </div>
+          <div>
+            <span class="meta-label">Developer</span>
+            <span class="meta-value">Aras Studio</span>
+          </div>
+          <div>
+            <span class="meta-label">Architecture</span>
+            <span class="meta-value">Online Store 2.0</span>
+          </div>
+        </div>
+
+        <section id="overview">
+          <h2>Overview &amp; Quick Start</h2>
+          <ol>
+            <li>In your Shopify Admin, navigate to <strong>Online Store &rarr; Themes &rarr; Customize</strong>.</li>
+            <li>Select a preset under <strong>Theme settings &rarr; Theme style</strong> to apply matching colors and typography.</li>
+            <li>Upload your logo or enter a wordmark in the <strong>Header</strong> section, and connect your navigation menu.</li>
+            <li>Assign your featured collection and product imagery across the homepage sections, then click <strong>Save</strong>.</li>
+          </ol>
+        </section>
+
+        <section id="presets">
+          <h2>Included Presets</h2>
+          <p>Atelier ships with four distinct presets, each pairing its own neutral palette with curated Shopify <code>font_picker</code> typography.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Preset</th>
+                <th>Ideal For</th>
+                <th>Palette Mood</th>
+                <th>Typography Pairing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Maison</strong></td>
+                <td>Beauty, Skincare, Apothecary</td>
+                <td>Warm Ivory (<code>#F7F4EE</code>)</td>
+                <td>Cormorant + Inter</td>
+              </tr>
+              <tr>
+                <td><strong>Sartoria</strong></td>
+                <td>Fashion, Apparel, Leather Goods</td>
+                <td>Gallery Stone (<code>#F4F4F2</code>)</td>
+                <td>Playfair Display + DM Sans</td>
+              </tr>
+              <tr>
+                <td><strong>Forma</strong></td>
+                <td>Home Objects, Ceramics, Living</td>
+                <td>Travertine Light (<code>#F2ECE4</code>)</td>
+                <td>EB Garamond + Work Sans</td>
+              </tr>
+              <tr>
+                <td><strong>Aurelia</strong></td>
+                <td>Fine Jewelry, Watches, Evening</td>
+                <td>Obsidian Dark (<code>#141312</code>)</td>
+                <td>Libre Baskerville + Montserrat</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="settings">
+          <h2>Theme Settings</h2>
+          <h3>Brand &amp; Product</h3>
+          <ul>
+            <li><strong>Brand name override:</strong> Displays your Shopify store name automatically when left blank.</li>
+            <li><strong>Featured product:</strong> Selects a default product for single-product showcases.</li>
+            <li><strong>Complimentary shipping threshold:</strong> Whole store currency amount (for example, <code>75</code> for $75) powering the live progress bar inside the Cart Drawer.</li>
+          </ul>
+          <h3>Colors &amp; Typography</h3>
+          <ul>
+            <li>Customize Background, Surface, Dark band, Primary text, Muted text, and Accent colors with adaptive borders, scrims, and button contrast.</li>
+            <li>Select native Shopify Display heading and Body fonts with automatic <code>font-display: swap</code> and font preloading.</li>
+          </ul>
+          <h3>Features</h3>
+          <ul>
+            <li><strong>Enable predictive search:</strong> Live <code>/search/suggest</code> dropdown results inside the Search Modal.</li>
+            <li><strong>Enable cart note:</strong> Order and gift instructions in both Cart Drawer and Cart page.</li>
+            <li><strong>Show payment icons in footer:</strong> Automatic badges from <code>shop.enabled_payment_types</code>.</li>
+            <li><strong>Enable light / dark mode toggle:</strong> Optional Header sun/moon switch persisted via <code>localStorage</code>.</li>
+            <li><strong>Show language and currency selector in header:</strong> Compact selectors in desktop Header and Mobile Menu when multiple markets or languages are published.</li>
+          </ul>
+        </section>
+
+        <section id="header">
+          <h2>Header &amp; Navigation</h2>
+          <ul>
+            <li><strong>Announcement bar:</strong> Displays a concise store notice; hidden automatically when empty.</li>
+            <li><strong>Logo &amp; Wordmark:</strong> Supports image logos (<code>60px&ndash;220px</code>) or editorial text wordmarks.</li>
+            <li><strong>Multi-level menus:</strong> Desktop dropdown menus and accessible mobile accordion navigation via <code>Online Store &rarr; Content &rarr; Menus</code>.</li>
+            <li><strong>Header utilities:</strong> Optional localization switcher, optional light/dark mode button, predictive search trigger, customer account link (when enabled), and live AJAX bag counter.</li>
+          </ul>
+        </section>
+
+        <section id="sections">
+          <h2>Homepage Sections</h2>
+          <p>Every section is modular and can be added, reordered, hidden, or removed inside the Theme Editor:</p>
+          <ul>
+            <li><strong>Hero editorial:</strong> Balanced height banner with <code>loading=&quot;eager&quot;</code>, <code>fetchpriority=&quot;high&quot;</code>, soft matte scrim, display <code>&lt;h1&gt;</code>, subtitle, primary button, and secondary link.</li>
+            <li><strong>Editorial ethos strip:</strong> Up to 4 concise value pillars.</li>
+            <li><strong>Featured collection:</strong> 2&ndash;4 column responsive grid with sale badges, sold-out labels, unit pricing, and View All link.</li>
+            <li><strong>Single product:</strong> Editorial showcase with gallery, variant selectors, dynamic checkout, local pickup, selling plans, gift card recipient form, <code>@app</code> blocks, Custom Liquid, and accordions.</li>
+            <li><strong>Editorial split:</strong> Image paired with numbered craftsmanship or formulation pillars (<code>01</code>, <code>02</code>, <code>03</code>).</li>
+            <li><strong>Image with text:</strong> Reversible two-column editorial feature block.</li>
+            <li><strong>Rich text statement:</strong> Manifesto band with Default, Surface, or Dark styling.</li>
+            <li><strong>Testimonials:</strong> Up to 6 clean press or customer quote cards.</li>
+            <li><strong>Editorial FAQ:</strong> Accessible <code>&lt;details&gt;</code> accordion list.</li>
+          </ul>
+        </section>
+
+        <section id="product">
+          <h2>Product Page Features</h2>
+          <ul>
+            <li>Rich media support for images, uploaded videos, external videos, and 3D models.</li>
+            <li>Multi-option variant selection, compare-at sale pricing, sold-out states, and unit pricing (<code>unit_price_measurement</code>).</li>
+            <li>Dynamic accelerated checkout via <code>{{ form | payment_button }}</code>.</li>
+            <li>Native selling plans support for subscriptions.</li>
+            <li>Dynamic Local Pickup Availability per selected variant.</li>
+            <li>Built-in Gift Card recipient form (email, name, message, send date).</li>
+            <li>Full <code>@app</code> block and Custom Liquid block support plus automatic product recommendations.</li>
+          </ul>
+        </section>
+
+        <section id="collections">
+          <h2>Collections &amp; Predictive Search</h2>
+          <ul>
+            <li><strong>Collection filtering:</strong> Native Shopify Storefront Filtering (<code>collection.filters</code>) for availability, price range, type, vendor, tags, options, and metafields.</li>
+            <li><strong>Sorting &amp; pagination:</strong> Full <code>collection.sort_options</code> support and accessible pagination.</li>
+            <li><strong>Predictive search:</strong> Keyboard-accessible modal querying <code>/search/suggest</code> for products, collections, pages, and journal articles with <code>aria-live</code> announcements.</li>
+          </ul>
+        </section>
+
+        <section id="cart">
+          <h2>Cart Drawer &amp; Checkout</h2>
+          <ul>
+            <li>Slide-out AJAX Cart Drawer and full <code>cart.json</code> page.</li>
+            <li>Live quantity updates, removal, line item properties, selling plan labels, discounts, unit pricing, auto-saved order notes, and free shipping progress bar.</li>
+            <li>Standard Shopify Checkout submission.</li>
+          </ul>
+        </section>
+
+        <section id="localization">
+          <h2>Multi-Language &amp; Multi-Currency</h2>
+          <p>Atelier ships with complete storefront translations for <strong>English</strong> (<code>en.default.json</code>) and <strong>Turkish</strong> (<code>tr.json</code>).</p>
+          <ol>
+            <li>Go to <strong>Settings &rarr; Languages</strong> to add and publish additional languages. Use Shopify&rsquo;s free <strong>Translate &amp; Adapt</strong> app to translate products, menus, collections, blog posts, and custom section text.</li>
+            <li>Go to <strong>Settings &rarr; Markets</strong> to activate additional countries and regions. Local currency checkout requires <strong>Shopify Payments</strong> where supported.</li>
+            <li>Header, mobile menu, and footer selectors appear automatically whenever more than one language or country is active.</li>
+          </ol>
+        </section>
+
+        <section id="templates">
+          <h2>Included Templates</h2>
+          <p>All required Online Store 2.0 templates are included: <code>index.json</code>, <code>product.json</code>, <code>collection.json</code>, <code>list-collections.json</code>, <code>cart.json</code>, <code>search.json</code>, <code>blog.json</code>, <code>article.json</code>, <code>page.json</code>, <code>page.contact.json</code>, <code>404.json</code>, <code>password.json</code>, and <code>gift_card.liquid</code> (copyable code, QR code, print button, and Apple Wallet pass support).</p>
+        </section>
+
+        <section id="support">
+          <h2>Support &amp; Changelog</h2>
+          <div class="card">
+            <p class="eyebrow">Aras Studio Merchant Support</p>
+            <p>Need help setting up Atelier, configuring a preset, or troubleshooting a section or app block? Open a support ticket on our portal and our team will respond within <strong>1&ndash;2 business days</strong> (Monday&ndash;Friday).</p>
+            <p>Please include your <code>*.myshopify.com</code> store URL, theme version (<code>1.0.0</code>), affected page URL, and a brief screenshot or description.</p>
+            <a class="btn" href="https://github.com/Arasheisenburg/atelier-theme-docs/issues/new" target="_blank" rel="noopener noreferrer">Open Support Request</a>
+          </div>
+          <h3>Version 1.0.0 &mdash; Initial Release</h3>
+          <ul>
+            <li>Four curated presets: Maison, Sartoria, Forma, and Aurelia.</li>
+            <li>Complete Online Store 2.0 templates, <code>@app</code> blocks, predictive search, filtering, pickup availability, unit pricing, selling plans, and gift card support.</li>
+            <li>Optional light/dark mode toggle, compact header localization selectors, and English/Turkish storefront locales.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      &copy; 2026 Aras Studio &middot; Atelier Shopify Theme Documentation
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('themeToggle');
+        var root = document.documentElement;
+        function sync() {
+          var isDark = root.getAttribute('data-theme') === 'dark';
+          btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+          btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+        try {
+          if (localStorage.getItem('atelier-docs-theme') === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+        sync();
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          if (next === 'dark') root.setAttribute('data-theme', 'dark');
+          else root.removeAttribute('data-theme');
+          try { localStorage.setItem('atelier-docs-theme', next); } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+  </body>
+</html>
